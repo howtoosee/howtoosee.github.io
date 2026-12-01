@@ -107,8 +107,17 @@ for (const expected of [
 }
 
 const teachingHtml = readFileSync(path.join(OUT_DIR, "teaching/index.html"), "utf8");
-for (const course of ["CS4248", "IT5005", "CS4225 / CS5425", "CS1101S"]) {
-  assert.ok(teachingHtml.includes(course), `Teaching page missing course: ${course}`);
+for (const expected of [
+  "CS4248",
+  "Spring 2026",
+  "IT5005",
+  "Fall 2025, Spring 2025, Fall 2024",
+  "CS4225 / CS5425",
+  "Spring 2023",
+  "CS1101S",
+  "Fall 2020"
+]) {
+  assert.ok(teachingHtml.includes(expected), `Teaching page missing expected text: ${expected}`);
 }
 
 console.log(`Verification passed across ${htmlFiles.length} HTML pages and all local assets.`);
