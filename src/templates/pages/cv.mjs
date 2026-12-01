@@ -27,10 +27,6 @@ export function renderCvPage() {
             ${icons.copy}
             <span>${escapeHtml(siteData.email)}</span>
           </button>
-          <button type="button" class="action-btn" onclick="window.print()">
-            ${icons.printer}
-            <span>Print / PDF</span>
-          </button>
         </div>
       </header>
 
