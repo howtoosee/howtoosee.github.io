@@ -1,45 +1,42 @@
 # howtoosee.github.io
 
-Personal academic website for Xihao Chen, built with [Jekyll](https://jekyllrb.com/) using the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme.
+Personal academic website for **Xihao Chen (陈熙昊)**, built with a zero-dependency Node.js static site generator in a clean minimalist theme.
 
-## Pages
+## Routes
 
-| Page                | Source                           | Description                                            |
-| ------------------- | -------------------------------- | ------------------------------------------------------ |
-| Home                | `index.md`                       | Bio, news, selected publications (first 5), and awards |
-| Publications        | `_tabs/publications-projects.md` | Full publication list and other projects               |
-| CV                  | `_tabs/cv.md`                    | Education, experience, skills, awards, and languages   |
-| Teaching            | `_tabs/teaching.md`              | Teaching experience                                    |
-| Interests & Hobbies | `_tabs/interests-and-hobbies.md` | Personal interests                                     |
+| Route | Source | Description |
+| --- | --- | --- |
+| `/` | `src/templates/pages/home.mjs` | Bio, news, selected publications, and awards |
+| `/publications-projects/` | `src/templates/pages/publications.mjs` | Filterable publication list with abstract/BibTeX drawers and other projects |
+| `/cv/` | `src/templates/pages/cv.mjs` | Full academic Curriculum Vitae with print-friendly layout |
+| `/teaching/` | `src/templates/pages/teaching.mjs` | NUS School of Computing teaching experience & TFS award |
+| `/interests-and-hobbies/` | `src/templates/pages/interests.mjs` | Research areas and hobbies |
 
-## Publications data
+## Editing Content
 
-All publications are defined once in `_data/publications.yml` and rendered via the `_includes/pub-list.html` template. To add or edit a publication, only modify `_data/publications.yml`. Pages include it with:
+All content is stored as structured ES modules in `src/data/`:
 
-```liquid
-{% include pub-list.html %}          <!-- all publications -->
-{% include pub-list.html limit=5 %}  <!-- first 5 only (used on homepage) -->
-```
+- `src/data/site.mjs`: Bio, contacts, news, awards, and interests
+- `src/data/publications.mjs`: Publications, abstracts, BibTeX entries, PDF and code links
+- `src/data/projects.mjs`: Course and thesis projects
+- `src/data/cv.mjs`: Education, experience, skills, and languages
+- `src/data/teaching.mjs`: Courses taught and Teaching Fellowship recognition
 
-## Local development
+## Local Development
 
-Prerequisites: Ruby, Bundler, and Node.js.
+Requires **Node.js** (no `npm install` or Ruby dependencies needed):
 
 ```bash
-# Install Ruby dependencies
-bundle install
+# Build static output into _site/
+npm run build
 
-# Install frontend dependencies
-npm install
+# Verify all generated HTML pages, links, and assets
+npm test
 
-# Start the dev server with generated theme assets
-bash tools/run.sh
+# Start live-reloading local preview server on http://127.0.0.1:4000
+npm run dev
 ```
-
-The site will be available at `http://localhost:4000`.
 
 ## Deployment
 
-The site is deployed to GitHub Pages at https://howtoosee.github.io using GitHub Actions.
-Pushing to `master` triggers the Pages build workflow in `.github/workflows/pages-deploy.yml`.
-In the repository Pages settings, the source should be set to `GitHub Actions`.
+Pushing to `master` triggers `.github/workflows/pages-deploy.yml`, which builds `_site/`, runs `npm test`, and deploys directly to GitHub Pages at `https://howtoosee.github.io`.
