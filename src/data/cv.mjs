@@ -14,8 +14,7 @@ export const cvData = {
       program: "Integrative Sciences and Engineering Programme (cohort of 15) & School of Computing",
       details: [
         "President's Graduate Fellowship (top 5% of PhD admissions). GPA: 4.50/5.00",
-        "Advised by Prof. Roger Zimmermann (NUS) and Prof. Yangyang Guo (BUAA)",
-        "Passed Qualifying Examination (Jun 2025)"
+        "Advised by Prof. Roger Zimmermann (NUS) and Prof. Yangyang Guo (BUAA)"
       ]
     },
     {
