@@ -1,6 +1,6 @@
 export const cvData = {
   basicInfo: [
-    { key: "Name", value: "Chen Xihao (Xihao Chen / 陈熙昊)" },
+    { key: "Name", value: "Xihao Chen (陈熙昊)" },
     { key: "Position", value: "Ph.D. Candidate, Computer Science" },
     { key: "Affiliation", value: "National University of Singapore (ISEP & School of Computing)" },
     { key: "Advisors", value: "Professor Roger Zimmermann (NUS), Professor Yangyang Guo (BUAA)" }
