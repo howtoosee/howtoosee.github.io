@@ -23,7 +23,8 @@ export const cvData = {
       institution: "National University of Singapore",
       program: "Honours of the Highest Distinction (top 5%), Minor in Statistics · GPA: 4.69/5.00",
       details: [
-        "Distinction in Artificial Intelligence and Database Systems Focus Areas",
+        "Distinction in Artificial Intelligence Focus Area",
+        "Distinction in Database Systems Focus Area",
         "School of Computing Dean's List, AY2021/22 Semester 2 (top 5% of cohort)",
         "Undergraduate Thesis: Multi-Modal Entity Resolution (supervised by Prof. Kian-Lee Tan)"
       ]
