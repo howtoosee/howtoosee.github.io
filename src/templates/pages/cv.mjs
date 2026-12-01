@@ -93,15 +93,6 @@ export function renderCvPage() {
 
       <section class="section">
         <div class="section-head">
-          <h2 class="section-title">Projects</h2>
-        </div>
-        <div class="pub-list">
-          ${projects.map((proj) => renderProjectItem(proj)).join("")}
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
           <h2 class="section-title">Experience</h2>
         </div>
         <div class="entry-stack">
@@ -128,6 +119,15 @@ export function renderCvPage() {
           `
             )
             .join("")}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <div class="pub-list">
+          ${projects.map((proj) => renderProjectItem(proj)).join("")}
         </div>
       </section>
 
