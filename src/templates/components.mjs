@@ -25,6 +25,7 @@ export function renderContactIcon(id) {
 
 export function renderPubItem(pub, { enableFilterAttrs = false } = {}) {
   const venueLabel = pub.status === "accepted" ? `${pub.venue} ${pub.year}` : "Under Review";
+  const showMeta = Boolean(pub.meta && pub.meta.trim().toLowerCase() !== venueLabel.toLowerCase());
   const searchCorpus = escapeHtml(`${pub.title} ${pub.venue} ${pub.meta} ${pub.authors}`);
   const filterAttrs = enableFilterAttrs
     ? `data-status="${escapeHtml(pub.status)}" data-search="${searchCorpus}"`
@@ -36,7 +37,7 @@ export function renderPubItem(pub, { enableFilterAttrs = false } = {}) {
       <p class="pub-authors">${pub.authors}</p>
       <p class="pub-meta">
         <span class="venue-tag">${escapeHtml(venueLabel)}</span>
-        <span>${escapeHtml(pub.meta)}</span>
+        ${showMeta ? `<span>${escapeHtml(pub.meta)}</span>` : ""}
       </p>
 
       <div class="pub-actions">
