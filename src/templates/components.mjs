@@ -31,32 +31,30 @@ export function renderPubItem(pub, { enableFilterAttrs = false } = {}) {
     ? `data-status="${escapeHtml(pub.status)}" data-search="${searchCorpus}"`
     : "";
 
+  const actions = [
+    `<button type="button" class="text-action" data-drawer-toggle="abs" aria-expanded="false">Abs</button>`,
+    pub.bibtex
+      ? `<button type="button" class="text-action" data-drawer-toggle="bib" aria-expanded="false">Bib</button>`
+      : "",
+    pub.pdf
+      ? `<a class="text-action" href="${escapeHtml(pub.pdf)}" target="_blank" rel="noopener noreferrer">PDF ↗</a>`
+      : "",
+    pub.code
+      ? `<a class="text-action" href="${escapeHtml(pub.code)}" target="_blank" rel="noopener noreferrer">Code ↗</a>`
+      : ""
+  ].filter(Boolean);
+
   return `
     <article class="pub-item" data-pub-card ${filterAttrs}>
-      <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
-      <p class="pub-authors">${pub.authors}</p>
-      <p class="pub-meta">
+      <div class="pub-head">
+        <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
         <span class="venue-tag">${escapeHtml(venueLabel)}</span>
-        ${showMeta ? `<span>${escapeHtml(pub.meta)}</span>` : ""}
-      </p>
+      </div>
+      <p class="pub-authors">${pub.authors}</p>
+      ${showMeta ? `<p class="pub-meta">${escapeHtml(pub.meta)}</p>` : ""}
 
       <div class="pub-actions">
-        <button type="button" class="mini-btn" data-drawer-toggle="abs" aria-expanded="false">Abs</button>
-        ${
-          pub.bibtex
-            ? `<button type="button" class="mini-btn" data-drawer-toggle="bib" aria-expanded="false">Bib</button>`
-            : ""
-        }
-        ${
-          pub.pdf
-            ? `<a class="mini-btn" href="${escapeHtml(pub.pdf)}" target="_blank" rel="noopener noreferrer">PDF ↗</a>`
-            : ""
-        }
-        ${
-          pub.code
-            ? `<a class="mini-btn" href="${escapeHtml(pub.code)}" target="_blank" rel="noopener noreferrer">Code ↗</a>`
-            : ""
-        }
+        ${actions.join(`<span class="pub-action-sep" aria-hidden="true">·</span>`)}
       </div>
 
       <div class="drawer" data-drawer="abs">
@@ -95,7 +93,7 @@ export function renderProjectItem(proj) {
       <p class="pub-authors">${escapeHtml(proj.description)}</p>
       ${
         proj.code
-          ? `<div class="pub-actions"><a class="mini-btn" href="${escapeHtml(proj.code)}" target="_blank" rel="noopener noreferrer">Code ↗</a></div>`
+          ? `<div class="pub-actions"><a class="text-action" href="${escapeHtml(proj.code)}" target="_blank" rel="noopener noreferrer">Code ↗</a></div>`
           : ""
       }
     </article>
