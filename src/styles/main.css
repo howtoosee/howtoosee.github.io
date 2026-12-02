@@ -478,7 +478,7 @@ pre,
 }
 
 .pub-title {
-  margin: 0;
+  margin: 0 0 0 -0.06em;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
@@ -510,8 +510,9 @@ pre,
 .venue-tag {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  padding: 1px 6px;
-  border-radius: 4px;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border-radius: 5px;
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   background: var(--surface);
@@ -529,7 +530,7 @@ pre,
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: 5px;
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
